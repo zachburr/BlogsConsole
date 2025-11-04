@@ -8,39 +8,35 @@ var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassL
 logger.Info("Program started");
 
 Console.WriteLine("1) Display all blogs");
-Console.WriteLine("1) Add a blog");
-Console.WriteLine("1) Create a post");
-Console.WriteLine("1) Display posts");
+Console.WriteLine("2) Add a blog");
+Console.WriteLine("3) Create a post");
+Console.WriteLine("4) Display posts");
 
 string? choice = Console.ReadLine();
 logger.Info("User choice: {Choice}", choice);
 
-// Create and save a new Blog
-Console.Write("Enter a name for a new Blog: ");
-var name = Console.ReadLine();
-
-var blog = new Blog { Name = name };
-
 var db = new DataContext();
-db.AddBlog(blog);
-logger.Info("Blog added - {name}", name);
 
 // Display all Blogs from the database
 var query = db.Blogs.OrderBy(b => b.Name);
 
-Console.WriteLine("All blogs in the database:");
-foreach (var item in query)
-{
-  Console.WriteLine(item.Name);
-}
-
 if (choice == "1")
 {
-
+  Console.WriteLine("All blogs in the database:");
+  foreach (var item in query)
+  {
+    Console.WriteLine(item.Name);
+  }
 }
 else if (choice == "2")
 {
+  // Create and save a new Blog
+  Console.Write("Enter a name for a new Blog: ");
+  var name = Console.ReadLine();
 
+  var blog = new Blog { Name = name };
+  db.AddBlog(blog);
+  logger.Info("Blog added - {name}", name);
 }
 else if (choice == "3")
 {
@@ -48,7 +44,7 @@ else if (choice == "3")
 }
 else if (choice == "4")
 {
-    
+
 }
 
-  logger.Info("Program ended");
+logger.Info("Program ended");
