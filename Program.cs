@@ -17,11 +17,12 @@ logger.Info("User choice: {Choice}", choice);
 
 var db = new DataContext();
 
-// Display all Blogs from the database
-var query = db.Blogs.OrderBy(b => b.Name);
+
 
 if (choice == "1")
 {
+  // Display all Blogs from the database
+var query = db.Blogs.OrderBy(b => b.Name);
   Console.WriteLine("All blogs in the database:");
   foreach (var item in query)
   {
@@ -40,7 +41,16 @@ else if (choice == "2")
 }
 else if (choice == "3")
 {
-
+  // Display all Blogs from the database
+var query = db.Blogs.OrderBy(b => b.BlogId);
+  if (query.Any())
+  {
+    Console.WriteLine("Select a blog to add a post to:");
+    foreach (var item in query)
+    {
+      Console.WriteLine($"{item.BlogId}: {item.Name}");
+    }
+  }
 }
 else if (choice == "4")
 {
