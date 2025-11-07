@@ -22,7 +22,7 @@ var db = new DataContext();
 if (choice == "1")
 {
   // Display all Blogs from the database
-var query = db.Blogs.OrderBy(b => b.Name);
+  var query = db.Blogs.OrderBy(b => b.Name);
   Console.WriteLine("All blogs in the database:");
   foreach (var item in query)
   {
@@ -42,7 +42,7 @@ else if (choice == "2")
 else if (choice == "3")
 {
   // Display all Blogs from the database
-var query = db.Blogs.OrderBy(b => b.BlogId);
+  var query = db.Blogs.OrderBy(b => b.BlogId);
   if (query.Any())
   {
     Console.WriteLine("Select a blog number to add a post to:");
@@ -54,7 +54,15 @@ var query = db.Blogs.OrderBy(b => b.BlogId);
     string? blogChoice = Console.ReadLine();
     int blogId = int.Parse(blogChoice);
 
-    Console.WriteLine($"You selected blog ID: {blogId}");
+    var selectedBlog = query.FirstOrDefault(b => b.BlogId == blogId);
+    if (selectedBlog != null)
+    {
+      //make a post
+    }
+    else
+    {
+      //error
+    }
   }
 }
 else if (choice == "4")
