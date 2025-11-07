@@ -45,11 +45,16 @@ else if (choice == "3")
 var query = db.Blogs.OrderBy(b => b.BlogId);
   if (query.Any())
   {
-    Console.WriteLine("Select a blog to add a post to:");
+    Console.WriteLine("Select a blog number to add a post to:");
     foreach (var item in query)
     {
       Console.WriteLine($"{item.BlogId}: {item.Name}");
     }
+    Console.WriteLine("Enter blog ID:");
+    string? blogChoice = Console.ReadLine();
+    int blogId = int.Parse(blogChoice);
+
+    Console.WriteLine($"You selected blog ID: {blogId}");
   }
 }
 else if (choice == "4")
