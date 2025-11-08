@@ -34,10 +34,16 @@ else if (choice == "2")
   // Create and save a new Blog
   Console.Write("Enter a name for a new Blog: ");
   var name = Console.ReadLine();
-
-  var blog = new Blog { Name = name };
-  db.AddBlog(blog);
-  logger.Info("Blog added - {name}", name);
+  if (name == "")
+  {
+    Console.WriteLine("Cannot be blank");
+  }
+  else
+  {
+    var blog = new Blog { Name = name };
+    db.AddBlog(blog);
+    logger.Info("Blog added - {name}", name);
+  }
 }
 else if (choice == "3")
 {
