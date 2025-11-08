@@ -4,119 +4,127 @@ string path = Directory.GetCurrentDirectory() + "//nlog.config";
 
 // create instance of Logger
 var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassLogger();
-
+bool Running = true;
 logger.Info("Program started");
 
-Console.WriteLine("1) Display all blogs");
-Console.WriteLine("2) Add a blog");
-Console.WriteLine("3) Create a post");
-Console.WriteLine("4) Display posts");
-
-string? choice = Console.ReadLine();
-logger.Info("User choice: {Choice}", choice);
-
-var db = new DataContext();
-
-
-
-if (choice == "1")
+while (Running)
 {
-  // Display all Blogs from the database
-  var query = db.Blogs.OrderBy(b => b.Name);
-  var count = db.Blogs.Count();
-  Console.WriteLine($"{count} blogs were found:");
+  Console.WriteLine("1) Display all blogs");
+  Console.WriteLine("2) Add a blog");
+  Console.WriteLine("3) Create a post");
+  Console.WriteLine("4) Display posts");
+  Console.WriteLine("5) Exit");
 
-  foreach (var item in query)
+  string? choice = Console.ReadLine();
+  logger.Info("User choice: {Choice}", choice);
+
+  var db = new DataContext();
+
+
+
+  if (choice == "1")
   {
-    Console.WriteLine(item.Name);
-  }
-}
-else if (choice == "2")
-{
-  // Create and save a new Blog
-  Console.Write("Enter a name for a new Blog: ");
-  var name = Console.ReadLine();
-  if (name == "")
-  {
-    Console.WriteLine("Cannot be blank");
-  }
-  else
-  {
-    var blog = new Blog { Name = name };
-    db.AddBlog(blog);
-    logger.Info("Blog added - {name}", name);
-  }
-}
-else if (choice == "3")
-{
-  // Display all Blogs from the database
-  var query = db.Blogs.OrderBy(b => b.BlogId);
-  if (query.Any())//checks if any blogs exist before running
-  {
-    Console.WriteLine("Select a blog number to add a post to:");
+    // Display all Blogs from the database
+    var query = db.Blogs.OrderBy(b => b.Name);
+    var count = db.Blogs.Count();
+    Console.WriteLine($"{count} blogs were found:");
+
     foreach (var item in query)
     {
-      Console.WriteLine($"{item.BlogId}: {item.Name}");
+      Console.WriteLine(item.Name);
     }
-    Console.WriteLine("Enter blog ID:");
-    string? blogChoice = Console.ReadLine();
-    int blogId = int.Parse(blogChoice);//turns input into number
-
-    var selectedBlog = query.FirstOrDefault(b => b.BlogId == blogId);//finds blog by id from input
-    if (selectedBlog != null)
+  }
+  else if (choice == "2")
+  {
+    // Create and save a new Blog
+    Console.Write("Enter a name for a new Blog: ");
+    var name = Console.ReadLine();
+    if (name == "")
     {
-      Console.WriteLine("Enter a post title:");
-      var title = Console.ReadLine();
-
-
-      Console.WriteLine("Enter post content:");
-      var content = Console.ReadLine();
-      var post = new Post { Title = title, Content = content, BlogId = selectedBlog.BlogId };//creates new instance of a post
-      db.AddPost(post);//adds post to the database
-      logger.Info("Post added - {Title}", title);
+      Console.WriteLine("Cannot be blank");
     }
     else
     {
-      Console.WriteLine("Please enter a valid number");
+      var blog = new Blog { Name = name };
+      db.AddBlog(blog);
+      logger.Info("Blog added - {name}", name);
     }
   }
-}
-else if (choice == "4")
-{
-  // Display all Blogs from the database
-  var query = db.Blogs.OrderBy(b => b.BlogId);
-  if (query.Any())//checks if any blogs exist before running
+  else if (choice == "3")
   {
-    Console.WriteLine("Select a blog number to display");
-    foreach (var item in query)
+    // Display all Blogs from the database
+    var query = db.Blogs.OrderBy(b => b.BlogId);
+    if (query.Any())//checks if any blogs exist before running
     {
-      Console.WriteLine($"{item.BlogId}: {item.Name}");
-    }
-    Console.WriteLine("Enter blog ID:");
-    string? blogChoice = Console.ReadLine();
-    int blogId = int.Parse(blogChoice);//turns input into number
-
-    var selectedBlog = query.FirstOrDefault(b => b.BlogId == blogId);//finds blog by id from input
-    if (selectedBlog != null)
-    {
-      var posts = db.Posts.Where(p => p.BlogId == blogId);//finds post by blog id
-      if (posts.Any())
+      Console.WriteLine("Select a blog number to add a post to:");
+      foreach (var item in query)
       {
-        Console.WriteLine($"Posts for {selectedBlog.Name}:");
-        foreach (var post in posts)
-        {
-          Console.WriteLine($"Title: {post.Title}");
-          Console.WriteLine($"Content: {post.Content}");
-          Console.WriteLine();
-        }
+        Console.WriteLine($"{item.BlogId}: {item.Name}");
       }
+      Console.WriteLine("Enter blog ID:");
+      string? blogChoice = Console.ReadLine();
+      int blogId = int.Parse(blogChoice);//turns input into number
 
-    }
-    else
-    {
-      Console.WriteLine("Please enter a valid number");
+      var selectedBlog = query.FirstOrDefault(b => b.BlogId == blogId);//finds blog by id from input
+      if (selectedBlog != null)
+      {
+        Console.WriteLine("Enter a post title:");
+        var title = Console.ReadLine();
+
+
+        Console.WriteLine("Enter post content:");
+        var content = Console.ReadLine();
+        var post = new Post { Title = title, Content = content, BlogId = selectedBlog.BlogId };//creates new instance of a post
+        db.AddPost(post);//adds post to the database
+        logger.Info("Post added - {Title}", title);
+      }
+      else
+      {
+        Console.WriteLine("Please enter a valid number");
+      }
     }
   }
-}
+  else if (choice == "4")
+  {
+    // Display all Blogs from the database
+    var query = db.Blogs.OrderBy(b => b.BlogId);
+    if (query.Any())//checks if any blogs exist before running
+    {
+      Console.WriteLine("Select a blog number to display");
+      foreach (var item in query)
+      {
+        Console.WriteLine($"{item.BlogId}: {item.Name}");
+      }
+      Console.WriteLine("Enter blog ID:");
+      string? blogChoice = Console.ReadLine();
+      int blogId = int.Parse(blogChoice);//turns input into number
 
-logger.Info("Program ended");
+      var selectedBlog = query.FirstOrDefault(b => b.BlogId == blogId);//finds blog by id from input
+      if (selectedBlog != null)
+      {
+        var posts = db.Posts.Where(p => p.BlogId == blogId);//finds post by blog id
+        if (posts.Any())
+        {
+          Console.WriteLine($"Posts for {selectedBlog.Name}:");
+          foreach (var post in posts)
+          {
+            Console.WriteLine($"Title: {post.Title}");
+            Console.WriteLine($"Content: {post.Content}");
+            Console.WriteLine();
+          }
+        }
+
+      }
+      else
+      {
+        Console.WriteLine("Please enter a valid number");
+      }
+    }
+  }
+  if (choice == "5")
+  {
+    Running = false;
+  }
+
+  logger.Info("Program ended");
+}
