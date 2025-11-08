@@ -57,11 +57,19 @@ else if (choice == "3")
     var selectedBlog = query.FirstOrDefault(b => b.BlogId == blogId);
     if (selectedBlog != null)
     {
-      //make a post
+      Console.WriteLine("Enter a post title:");
+      var title = Console.ReadLine();
+
+
+      Console.WriteLine("Enter post content:");
+      var content = Console.ReadLine();
+      var post = new Post { Title = title, Content = content, BlogId = selectedBlog.BlogId };
+      db.AddPost(post);
+      logger.Info("Post added - {Title}", title);
     }
     else
     {
-      //error
+      Console.WriteLine("Please enter a valid number");
     }
   }
 }
