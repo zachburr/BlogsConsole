@@ -63,20 +63,25 @@ while (Running)
       }
       Console.WriteLine("Enter blog ID:");
       string? blogChoice = Console.ReadLine();
-      int blogId = int.Parse(blogChoice);//turns input into number
-
-      var selectedBlog = query.FirstOrDefault(b => b.BlogId == blogId);//finds blog by id from input
-      if (selectedBlog != null)
+      if (int.TryParse(blogChoice, out int blogId))//tries to convert input to number, runs if it can
       {
-        Console.WriteLine("Enter a post title:");
-        var title = Console.ReadLine();
+        var selectedBlog = query.FirstOrDefault(b => b.BlogId == blogId);//finds blog by id from input
+        if (selectedBlog != null)
+        {
+          Console.WriteLine("Enter a post title:");
+          var title = Console.ReadLine();
 
 
-        Console.WriteLine("Enter post content:");
-        var content = Console.ReadLine();
-        var post = new Post { Title = title, Content = content, BlogId = selectedBlog.BlogId };//creates new instance of a post
-        db.AddPost(post);//adds post to the database
-        logger.Info("Post added - {Title}", title);
+          Console.WriteLine("Enter post content:");
+          var content = Console.ReadLine();
+          var post = new Post { Title = title, Content = content, BlogId = selectedBlog.BlogId };//creates new instance of a post
+          db.AddPost(post);//adds post to the database
+          logger.Info("Post added - {Title}", title);
+        }
+        else
+        {
+          Console.WriteLine("Please enter a valid id");
+        }
       }
       else
       {
@@ -97,23 +102,28 @@ while (Running)
       }
       Console.WriteLine("Enter blog ID:");
       string? blogChoice = Console.ReadLine();
-      int blogId = int.Parse(blogChoice);//turns input into number
-
-      var selectedBlog = query.FirstOrDefault(b => b.BlogId == blogId);//finds blog by id from input
-      if (selectedBlog != null)
+      if (int.TryParse(blogChoice, out int blogId))//tries to convert input to number, runs if it can
       {
-        var posts = db.Posts.Where(p => p.BlogId == blogId);//finds post by blog id
-        if (posts.Any())
+
+        var selectedBlog = query.FirstOrDefault(b => b.BlogId == blogId);//finds blog by id from input
+        if (selectedBlog != null)
         {
-          Console.WriteLine($"Posts for {selectedBlog.Name}:");
-          foreach (var post in posts)
+          var posts = db.Posts.Where(p => p.BlogId == blogId);//finds post by blog id
+          if (posts.Any())
           {
-            Console.WriteLine($"Title: {post.Title}");
-            Console.WriteLine($"Content: {post.Content}");
-            Console.WriteLine();
+            Console.WriteLine($"Posts for {selectedBlog.Name}:");
+            foreach (var post in posts)
+            {
+              Console.WriteLine($"Title: {post.Title}");
+              Console.WriteLine($"Content: {post.Content}");
+              Console.WriteLine();
+            }
           }
         }
-
+        else
+        {
+          Console.WriteLine("Please enter a valid id");
+        }
       }
       else
       {
