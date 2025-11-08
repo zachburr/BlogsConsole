@@ -70,8 +70,12 @@ while (Running)
         {
           Console.WriteLine("Enter a post title:");
           var title = Console.ReadLine();
-
-
+          while (title == "")
+          {
+            Console.WriteLine("Title cannot be blank");
+            Console.WriteLine("Enter a post title:");
+            title = Console.ReadLine();
+          }
           Console.WriteLine("Enter post content:");
           var content = Console.ReadLine();
           var post = new Post { Title = title, Content = content, BlogId = selectedBlog.BlogId };//creates new instance of a post
