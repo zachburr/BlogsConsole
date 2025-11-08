@@ -1,4 +1,5 @@
-﻿using System.Xml.Serialization;
+﻿using System.Runtime.CompilerServices;
+using System.Xml.Serialization;
 using NLog;
 string path = Directory.GetCurrentDirectory() + "//nlog.config";
 
@@ -52,12 +53,11 @@ while (Running)
   }
   else if (choice == "3")
   {
-    // Display all Blogs from the database
-    var query = db.Blogs.OrderBy(b => b.BlogId);
+    var query = db.Blogs.OrderBy(b => b.BlogId);//display all Blogs from the database
     if (query.Any())//checks if any blogs exist before running
     {
       Console.WriteLine("Select a blog number to add a post to:");
-      foreach (var item in query)
+      foreach (var item in query)// loops through each blog in the query
       {
         Console.WriteLine($"{item.BlogId}: {item.Name}");
       }
@@ -70,7 +70,7 @@ while (Running)
         {
           Console.WriteLine("Enter a post title:");
           var title = Console.ReadLine();
-          while (title == "")
+          while (title == "")//validates that the title is not blank
           {
             Console.WriteLine("Title cannot be blank");
             Console.WriteLine("Enter a post title:");
@@ -95,39 +95,69 @@ while (Running)
   }
   else if (choice == "4")
   {
-    // Display all Blogs from the database
-    var query = db.Blogs.OrderBy(b => b.BlogId);
+    
+    var query = db.Blogs.OrderBy(b => b.BlogId);//display all Blogs from the database
     if (query.Any())//checks if any blogs exist before running
     {
       Console.WriteLine("Select a blog number to display");
-      foreach (var item in query)
+      foreach (var item in query)//loops through each blog in the query
       {
         Console.WriteLine($"{item.BlogId}: {item.Name}");
       }
+      Console.WriteLine("0) Display All Posts");
       Console.WriteLine("Enter blog ID:");
       string? blogChoice = Console.ReadLine();
       if (int.TryParse(blogChoice, out int blogId))//tries to convert input to number, runs if it can
       {
-
-        var selectedBlog = query.FirstOrDefault(b => b.BlogId == blogId);//finds blog by id from input
-        if (selectedBlog != null)
+        if (blogId == 0)
         {
-          var posts = db.Posts.Where(p => p.BlogId == blogId);//finds post by blog id
-          if (posts.Any())
+          var allPosts = db.Posts.ToList();//ToList() just resolves the query before attempting the one below
+          //had to do a little digging to figure out how to get this to work
+          //https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.tolist?view=net-9.0
+          if (allPosts.Any())
           {
-            Console.WriteLine($"Posts for {selectedBlog.Name}:");
-            foreach (var post in posts)
+            Console.WriteLine("All posts:");
+            foreach (var post in allPosts)//loops through each post in the list
             {
-              Console.WriteLine($"Title: {post.Title}");
-              Console.WriteLine($"Content: {post.Content}");
-              Console.WriteLine();
+              var blogForPost = db.Blogs.FirstOrDefault(b => b.BlogId == post.BlogId);//looks for the link between a post and the blog id it belongs to which gives it access to the name
+              if (blogForPost != null)
+              {
+                Console.WriteLine($"Blog: {blogForPost.Name}");
+                Console.WriteLine($"Title: {post.Title}");
+                Console.WriteLine($"Content: {post.Content}");
+                Console.WriteLine();
+              }
             }
+          }
+          else
+          {
+            Console.WriteLine("No posts");
           }
         }
         else
         {
-          Console.WriteLine("Please enter a valid id");
+          var selectedBlog = query.FirstOrDefault(b => b.BlogId == blogId);//finds blog by id from input
+          if (selectedBlog != null)
+          {
+            var posts = db.Posts.Where(p => p.BlogId == blogId);//finds post by blog id
+            if (posts.Any())
+            {
+
+              Console.WriteLine($"Posts for {selectedBlog.Name}:");
+              foreach (var post in posts)
+              {
+                Console.WriteLine($"Title: {post.Title}");
+                Console.WriteLine($"Content: {post.Content}");
+                Console.WriteLine();
+              }
+            }
+          }
+          else
+          {
+            Console.WriteLine("Please enter a valid id");
+          }
         }
+
       }
       else
       {
