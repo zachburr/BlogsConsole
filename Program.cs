@@ -23,7 +23,9 @@ if (choice == "1")
 {
   // Display all Blogs from the database
   var query = db.Blogs.OrderBy(b => b.Name);
-  Console.WriteLine("All blogs in the database:");
+  var count = db.Blogs.Count();
+  Console.WriteLine($"{count} blogs were found:");
+
   foreach (var item in query)
   {
     Console.WriteLine(item.Name);
